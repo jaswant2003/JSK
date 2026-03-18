@@ -23,7 +23,6 @@ public class UrlController {
         List<Url> urls = repo.findAll();
         model.addAttribute("urls", urls);
 
-        // for chart
         List<Integer> clicks = urls.stream()
                 .map(Url::getClicks)
                 .toList();

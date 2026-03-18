@@ -11,8 +11,7 @@
 
 <body>
 
-<!-- HEADER -->
-<div class="bg-primary text-white p-4 text-center">
+<div class="bg-primary text-white p-5 text-center shadow">
 <h2>Easy URL Shortener</h2>
 <p>Simplify your URL</p>
 
@@ -22,12 +21,12 @@
 </form>
 </div>
 
-<!-- TABLE -->
+
 <div class="container mt-4">
 
 <h4>Recent URLs</h4>
 
-<table class="table table-bordered table-striped">
+<table class="table table-hover table-striped shadow">
 
 <thead class="table-dark">
 <tr>
@@ -53,10 +52,7 @@ th:text="'http://localhost:8080/' + ${u.shortCode}">
 <td th:text="${u.clicks}"></td>
 
 <td>
-<button class="btn btn-success btn-sm"
-th:attr="onclick='copyUrl(\'http://localhost:8080/' + ${u.shortCode} + '\')'">
-Copy
-</button>
+<a href="#" class="btn btn-primary btn-sm">📊 Analytics</a>
 </td>
 
 </tr>
@@ -73,22 +69,21 @@ Copy
 
 </div>
 
-<!-- SCRIPT -->
+
 <script th:inline="javascript">
 
 function copyUrl(url){
 navigator.clipboard.writeText(url);
 alert("Copied: " + url);
 }
-
-let clicks = [[${clickData}]];
+let clicks = /*[[${clickData}]]*/ [];
 
 let labels = [];
 for(let i=0;i<clicks.length;i++){
 labels.push("URL " + (i+1));
 }
 
-// chart
+
 new Chart(document.getElementById("chart"),{
 type:"bar",
 data:{
